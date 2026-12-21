@@ -2,6 +2,7 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
+    <IsPackable>false</IsPackable>
     <ApplicationManifest>app.manifest</ApplicationManifest>
   </PropertyGroup>
 
@@ -12,6 +13,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\PdfViewer.Avalonia\PdfViewer.Avalonia.csproj" />
+    <ProjectReference Include="..\..\src\PdfViewer.Core\PdfViewer.Core.csproj" />
   </ItemGroup>
 
 </Project>

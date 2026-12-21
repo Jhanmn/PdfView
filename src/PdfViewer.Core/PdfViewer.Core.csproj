@@ -2,6 +2,7 @@
 
   <PropertyGroup>
     <RootNamespace>PdfViewer.Core</RootNamespace>
+    <IsPackable>false</IsPackable> <!-- shipped inside Jhanmn.PdfView -->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <IsTrimmable>true</IsTrimmable>
     <Description>Dependency-free managed PDF engine: parsing, decryption, fonts, images and content-stream interpretation.</Description>

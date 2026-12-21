@@ -2,11 +2,13 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
     <Description>Command line tool that rasterizes PDF pages to PNG (rendering regression checks).</Description>
   </PropertyGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\PdfViewer.Avalonia\PdfViewer.Avalonia.csproj" />
+    <ProjectReference Include="..\..\src\PdfViewer.Core\PdfViewer.Core.csproj" />
   </ItemGroup>
 
 </Project>

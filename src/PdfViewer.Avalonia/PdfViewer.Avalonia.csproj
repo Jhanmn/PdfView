@@ -2,6 +2,8 @@
 
   <PropertyGroup>
     <RootNamespace>PdfViewer.Avalonia</RootNamespace>
+    <PackageId>Jhanmn.PdfView</PackageId>
+    <TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);IncludeCoreInPackage</TargetsForTfmSpecificBuildOutput>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <Description>Avalonia UI PDF viewer controls (PdfView, PdfViewer) rendered with Avalonia's Skia backend.</Description>
   </PropertyGroup>
@@ -12,12 +14,23 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\PdfViewer.Core\PdfViewer.Core.csproj" />
+    <ProjectReference Include="..\PdfViewer.Core\PdfViewer.Core.csproj" PrivateAssets="all" />
   </ItemGroup>
 
   <ItemGroup>
     <InternalsVisibleTo Include="PdfViewer.Avalonia.Tests" />
     <InternalsVisibleTo Include="PdfRender" />
   </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\PdfViewer.Core\Fonts\Standard\LICENSE_*;..\PdfViewer.Core\Fonts\CMaps\LICENSE" Pack="true" PackagePath="licenses" Visible="false" />
+  </ItemGroup>
+
+  <!-- PdfViewer.Core is not published on its own: bundle its assembly into this package. -->
+  <Target Name="IncludeCoreInPackage" DependsOnTargets="ResolveReferences">
+    <ItemGroup>
+      <BuildOutputInPackage Include="@(ReferenceCopyLocalPaths->WithMetadataValue('ReferenceSourceTarget', 'ProjectReference'))" />
+    </ItemGroup>
+  </Target>
 
 </Project>

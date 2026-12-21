@@ -16,6 +16,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\PdfViewer.Avalonia\PdfViewer.Avalonia.csproj" />
+    <ProjectReference Include="..\..\src\PdfViewer.Core\PdfViewer.Core.csproj" />
     <Compile Include="..\PdfViewer.Core.Tests\TestPdf.cs" Link="TestPdf.cs" />
   </ItemGroup>
 
