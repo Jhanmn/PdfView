@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>PdfViewer.Core</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <IsTrimmable>true</IsTrimmable>
+    <Description>Dependency-free managed PDF engine: parsing, decryption, fonts, images and content-stream interpretation.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Fonts\Standard\*.pfb;Fonts\Standard\*.ttf" LogicalName="PdfViewer.Core.StandardFonts.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Fonts\CMaps\*.bcmap" LogicalName="PdfViewer.Core.CMaps.%(Filename)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="PdfViewer.Core.Tests" />
+    <InternalsVisibleTo Include="PdfViewer.Avalonia" />
+    <InternalsVisibleTo Include="PdfViewer.Avalonia.Tests" />
+  </ItemGroup>
+
+</Project>

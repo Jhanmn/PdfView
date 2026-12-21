@@ -1,0 +1,7 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:pdf="using:PdfViewer.Avalonia.Controls"
+        x:Class="PdfViewer.Demo.MainWindow"
+        Title="PdfViewer.Avalonia Demo" Width="1280" Height="900">
+  <pdf:PdfViewer Name="Viewer" />
+</Window>

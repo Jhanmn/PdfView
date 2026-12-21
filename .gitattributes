@@ -1,0 +1,12 @@
+* text=auto
+*.cs text eol=crlf diff=csharp
+*.axaml text eol=crlf
+*.csproj text eol=crlf
+*.props text eol=crlf
+*.slnx text eol=crlf
+*.md text
+*.pfb binary
+*.ttf binary
+*.bcmap binary
+*.pdf binary
+*.png binary

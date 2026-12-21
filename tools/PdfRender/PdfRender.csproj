@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Description>Command line tool that rasterizes PDF pages to PNG (rendering regression checks).</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\PdfViewer.Avalonia\PdfViewer.Avalonia.csproj" />
+  </ItemGroup>
+
+</Project>

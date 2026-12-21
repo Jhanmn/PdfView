@@ -1,0 +1,207 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:c="using:PdfViewer.Avalonia.Controls"
+        xmlns:core="using:PdfViewer.Core"
+        x:Class="PdfViewer.Avalonia.Themes.PdfViewerTheme">
+
+  <Styles.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="PdfViewerBackgroundBrush" Color="#E8E8EB" />
+          <SolidColorBrush x:Key="PdfViewerToolbarBrush" Color="#F9F9FA" />
+          <SolidColorBrush x:Key="PdfViewerSidebarBrush" Color="#F2F2F4" />
+          <SolidColorBrush x:Key="PdfViewerBorderBrush" Color="#D4D4D8" />
+          <SolidColorBrush x:Key="PdfViewerIconBrush" Color="#2B2B30" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="PdfViewerBackgroundBrush" Color="#2A2A2E" />
+          <SolidColorBrush x:Key="PdfViewerToolbarBrush" Color="#38383D" />
+          <SolidColorBrush x:Key="PdfViewerSidebarBrush" Color="#323236" />
+          <SolidColorBrush x:Key="PdfViewerBorderBrush" Color="#4A4A50" />
+          <SolidColorBrush x:Key="PdfViewerIconBrush" Color="#E6E6EA" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+
+      <StreamGeometry x:Key="PdfIconSidebar">M2,3 H14 V13 H2 Z M6,3 V13</StreamGeometry>
+      <StreamGeometry x:Key="PdfIconOpen">M2,4.5 H6 L7.5,6 H14 V13 H2 Z</StreamGeometry>
+      <StreamGeometry x:Key="PdfIconUp">M4,10 L8,6 L12,10</StreamGeometry>
+      <StreamGeometry x:Key="PdfIconDown">M4,6 L8,10 L12,6</StreamGeometry>
+      <StreamGeometry x:Key="PdfIconMinus">M3.5,8 H12.5</StreamGeometry>
+      <StreamGeometry x:Key="PdfIconPlus">M3.5,8 H12.5 M8,3.5 V12.5</StreamGeometry>
+      <StreamGeometry x:Key="PdfIconRotateLeft">M4.5,6.5 A4.6,4.6 0 1 1 5.2,11.2 M4.5,2.5 V6.5 H8.5</StreamGeometry>
+      <StreamGeometry x:Key="PdfIconRotateRight">M11.5,6.5 A4.6,4.6 0 1 0 10.8,11.2 M11.5,2.5 V6.5 H7.5</StreamGeometry>
+      <StreamGeometry x:Key="PdfIconPan">M8,1.5 V14.5 M1.5,8 H14.5 M8,1.5 L6,3.5 M8,1.5 L10,3.5 M8,14.5 L6,12.5 M8,14.5 L10,12.5 M1.5,8 L3.5,6 M1.5,8 L3.5,10 M14.5,8 L12.5,6 M14.5,8 L12.5,10</StreamGeometry>
+      <StreamGeometry x:Key="PdfIconSearch">M11.2,6.8 A4.4,4.4 0 1 1 2.4,6.8 A4.4,4.4 0 1 1 11.2,6.8 M10,10 L14,14</StreamGeometry>
+
+      <ControlTheme x:Key="PdfToolButton" TargetType="Button">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="7" />
+        <Setter Property="MinWidth" Value="30" />
+        <Setter Property="CornerRadius" Value="4" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Template">
+          <ControlTemplate>
+            <Border Name="PART_Border" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+              <ContentPresenter Content="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+          </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#PART_Border">
+          <Setter Property="Background" Value="{DynamicResource PdfViewerBorderBrush}" />
+        </Style>
+        <Style Selector="^:disabled">
+          <Setter Property="Opacity" Value="0.4" />
+        </Style>
+      </ControlTheme>
+
+      <ControlTheme x:Key="PdfToolToggleButton" TargetType="ToggleButton">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="7" />
+        <Setter Property="MinWidth" Value="30" />
+        <Setter Property="CornerRadius" Value="4" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Template">
+          <ControlTemplate>
+            <Border Name="PART_Border" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+              <ContentPresenter Content="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+          </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#PART_Border">
+          <Setter Property="Background" Value="{DynamicResource PdfViewerBorderBrush}" />
+        </Style>
+        <Style Selector="^:checked /template/ Border#PART_Border">
+          <Setter Property="Background" Value="{DynamicResource PdfViewerBorderBrush}" />
+        </Style>
+      </ControlTheme>
+
+      <ControlTheme x:Key="{x:Type c:PdfView}" TargetType="c:PdfView">
+        <Setter Property="Background" Value="{DynamicResource PdfViewerBackgroundBrush}" />
+        <Setter Property="Template">
+          <ControlTemplate>
+            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+              <ScrollViewer Name="PART_ScrollViewer" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" />
+            </Border>
+          </ControlTemplate>
+        </Setter>
+      </ControlTheme>
+
+      <ControlTheme x:Key="{x:Type c:PdfViewer}" TargetType="c:PdfViewer">
+        <Setter Property="Background" Value="{DynamicResource PdfViewerBackgroundBrush}" />
+        <Setter Property="Template">
+          <ControlTemplate>
+            <DockPanel Background="{TemplateBinding Background}">
+              <!-- Toolbar -->
+              <Border DockPanel.Dock="Top" IsVisible="{TemplateBinding ShowToolbar}" Background="{DynamicResource PdfViewerToolbarBrush}"
+                      BorderBrush="{DynamicResource PdfViewerBorderBrush}" BorderThickness="0,0,0,1" Padding="4,3">
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                  <StackPanel Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
+                    <ToggleButton Name="PART_SidebarToggle" Theme="{StaticResource PdfToolToggleButton}" ToolTip.Tip="Toggle sidebar">
+                      <Path Data="{StaticResource PdfIconSidebar}" Stroke="{DynamicResource PdfViewerIconBrush}" StrokeThickness="1.4" Width="16" Height="16" />
+                    </ToggleButton>
+                    <Button Name="PART_OpenButton" Theme="{StaticResource PdfToolButton}" IsVisible="{TemplateBinding ShowOpenButton}" ToolTip.Tip="Open (Ctrl+O)">
+                      <Path Data="{StaticResource PdfIconOpen}" Stroke="{DynamicResource PdfViewerIconBrush}" StrokeThickness="1.4" Width="16" Height="16" />
+                    </Button>
+                    <Border Width="1" Margin="4,4" Background="{DynamicResource PdfViewerBorderBrush}" />
+                    <Button Name="PART_PrevButton" Theme="{StaticResource PdfToolButton}" ToolTip.Tip="Previous page">
+                      <Path Data="{StaticResource PdfIconUp}" Stroke="{DynamicResource PdfViewerIconBrush}" StrokeThickness="1.6" Width="16" Height="16" />
+                    </Button>
+                    <Button Name="PART_NextButton" Theme="{StaticResource PdfToolButton}" ToolTip.Tip="Next page">
+                      <Path Data="{StaticResource PdfIconDown}" Stroke="{DynamicResource PdfViewerIconBrush}" StrokeThickness="1.6" Width="16" Height="16" />
+                    </Button>
+                    <TextBox Name="PART_PageBox" Width="54" MinHeight="28" Padding="6,4" VerticalAlignment="Center" HorizontalContentAlignment="Right" ToolTip.Tip="Page" />
+                    <TextBlock Name="PART_PageCount" VerticalAlignment="Center" Margin="4,0,8,0" Text="/ 0" />
+                  </StackPanel>
+
+                  <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="2" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Button Name="PART_ZoomOutButton" Theme="{StaticResource PdfToolButton}" ToolTip.Tip="Zoom out (Ctrl+-)">
+                      <Path Data="{StaticResource PdfIconMinus}" Stroke="{DynamicResource PdfViewerIconBrush}" StrokeThickness="1.6" Width="16" Height="16" />
+                    </Button>
+                    <ComboBox Name="PART_ZoomBox" Width="124" MinHeight="28" VerticalAlignment="Center" ToolTip.Tip="Zoom" />
+                    <Button Name="PART_ZoomInButton" Theme="{StaticResource PdfToolButton}" ToolTip.Tip="Zoom in (Ctrl++)">
+                      <Path Data="{StaticResource PdfIconPlus}" Stroke="{DynamicResource PdfViewerIconBrush}" StrokeThickness="1.6" Width="16" Height="16" />
+                    </Button>
+                    <Border Width="1" Margin="4,4" Background="{DynamicResource PdfViewerBorderBrush}" />
+                    <Button Name="PART_RotateLeftButton" Theme="{StaticResource PdfToolButton}" ToolTip.Tip="Rotate counterclockwise">
+                      <Path Data="{StaticResource PdfIconRotateLeft}" Stroke="{DynamicResource PdfViewerIconBrush}" StrokeThickness="1.4" Width="16" Height="16" />
+                    </Button>
+                    <Button Name="PART_RotateRightButton" Theme="{StaticResource PdfToolButton}" ToolTip.Tip="Rotate clockwise">
+                      <Path Data="{StaticResource PdfIconRotateRight}" Stroke="{DynamicResource PdfViewerIconBrush}" StrokeThickness="1.4" Width="16" Height="16" />
+                    </Button>
+                    <ToggleButton Name="PART_PanToggle" Theme="{StaticResource PdfToolToggleButton}" ToolTip.Tip="Hand tool (drag to pan)">
+                      <Path Data="{StaticResource PdfIconPan}" Stroke="{DynamicResource PdfViewerIconBrush}" StrokeThickness="1.3" Width="16" Height="16" />
+                    </ToggleButton>
+                  </StackPanel>
+
+                  <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
+                    <TextBox Name="PART_SearchBox" Width="190" MinHeight="28" Padding="6,4" VerticalAlignment="Center" PlaceholderText="Find in document (Ctrl+F)">
+                      <TextBox.InnerLeftContent>
+                        <Path Data="{StaticResource PdfIconSearch}" Stroke="{DynamicResource PdfViewerIconBrush}" StrokeThickness="1.3" Width="16" Height="16" Margin="6,0,0,0" Opacity="0.7" />
+                      </TextBox.InnerLeftContent>
+                    </TextBox>
+                    <TextBlock Name="PART_SearchCount" VerticalAlignment="Center" Margin="4,0" MinWidth="0" Opacity="0.75" />
+                    <Button Name="PART_SearchPrevButton" Theme="{StaticResource PdfToolButton}" ToolTip.Tip="Previous match (Shift+Enter)">
+                      <Path Data="{StaticResource PdfIconUp}" Stroke="{DynamicResource PdfViewerIconBrush}" StrokeThickness="1.6" Width="16" Height="16" />
+                    </Button>
+                    <Button Name="PART_SearchNextButton" Theme="{StaticResource PdfToolButton}" ToolTip.Tip="Next match (Enter)">
+                      <Path Data="{StaticResource PdfIconDown}" Stroke="{DynamicResource PdfViewerIconBrush}" StrokeThickness="1.6" Width="16" Height="16" />
+                    </Button>
+                  </StackPanel>
+                </Grid>
+              </Border>
+
+              <Grid ColumnDefinitions="Auto,*">
+                <!-- Sidebar -->
+                <Border Width="200" IsVisible="{TemplateBinding IsSidebarOpen}" Background="{DynamicResource PdfViewerSidebarBrush}"
+                        BorderBrush="{DynamicResource PdfViewerBorderBrush}" BorderThickness="0,0,1,0">
+                  <DockPanel>
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="2" Margin="6,6,6,2">
+                      <Button Name="PART_ThumbnailsTab" Theme="{StaticResource PdfToolButton}" Content="Thumbnails" Padding="8,4" />
+                      <Button Name="PART_OutlineTab" Theme="{StaticResource PdfToolButton}" Content="Outline" Padding="8,4" />
+                    </StackPanel>
+                    <Panel>
+                      <ListBox Name="PART_Thumbnails" Background="Transparent" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBox.ItemTemplate>
+                          <DataTemplate x:DataType="c:PdfThumbnailItem">
+                            <StackPanel HorizontalAlignment="Center" Margin="0,6" Spacing="4">
+                              <c:PdfThumbnail Document="{Binding Document}" PageIndex="{Binding PageIndex}" ThumbnailWidth="120" HorizontalAlignment="Center" />
+                              <TextBlock Text="{Binding Label}" HorizontalAlignment="Center" FontSize="12" Opacity="0.8" />
+                            </StackPanel>
+                          </DataTemplate>
+                        </ListBox.ItemTemplate>
+                      </ListBox>
+                      <TreeView Name="PART_Outline" Background="Transparent" IsVisible="False">
+                        <TreeView.ItemTemplate>
+                          <TreeDataTemplate x:DataType="core:PdfOutlineItem" ItemsSource="{Binding Children}">
+                            <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Title}" />
+                          </TreeDataTemplate>
+                        </TreeView.ItemTemplate>
+                      </TreeView>
+                    </Panel>
+                  </DockPanel>
+                </Border>
+
+                <!-- Pages -->
+                <Panel Grid.Column="1">
+                  <c:PdfView Name="PART_View" />
+                  <TextBlock Name="PART_Status" IsVisible="False" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="15" Opacity="0.8" TextWrapping="Wrap" MaxWidth="480" />
+                  <Border Name="PART_PasswordPanel" IsVisible="False" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="20" CornerRadius="8"
+                          Background="{DynamicResource PdfViewerToolbarBrush}" BorderBrush="{DynamicResource PdfViewerBorderBrush}" BorderThickness="1">
+                    <StackPanel Spacing="10" Width="280">
+                      <TextBlock Text="This document is password protected." FontWeight="SemiBold" TextWrapping="Wrap" />
+                      <TextBox Name="PART_PasswordBox" PasswordChar="●" PlaceholderText="Password" />
+                      <Button Name="PART_PasswordButton" Content="Open" HorizontalAlignment="Right" />
+                    </StackPanel>
+                  </Border>
+                </Panel>
+              </Grid>
+            </DockPanel>
+          </ControlTemplate>
+        </Setter>
+      </ControlTheme>
+    </ResourceDictionary>
+  </Styles.Resources>
+</Styles>

@@ -1,0 +1,29 @@
+## Build output
+bin/
+obj/
+artifacts/
+[Dd]ebug/
+[Rr]elease/
+*.nupkg
+*.snupkg
+
+## IDE / user files
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.userprefs
+*.DotSettings.user
+
+## Test output
+TestResults/
+*.trx
+coverage*.xml
+
+## Local render output of tools/PdfRender
+render-out/
+
+## OS
+Thumbs.db
+.DS_Store
