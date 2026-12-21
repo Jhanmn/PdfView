@@ -1,4 +1,4 @@
-# PdfViewer.Avalonia
+# PdfViewer for Avalonia
 
 A PDF viewer component for [Avalonia UI](https://avaloniaui.net/) (.NET 10) with a **fully managed PDF engine**.
 There are no third-party dependencies besides Avalonia (pages are rasterized with SkiaSharp, the rendering
