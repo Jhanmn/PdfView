@@ -46,6 +46,38 @@ public class ViewerTests
         Assert.True(dark, "text was not rendered");
     }
 
+    [Fact]
+    public void Skia_renderer_draws_jbig2_images()
+    {
+        var reference = TestData.ReadMonochromeBmp("jbig2/bitmap.bmp");
+        using var doc = PdfDocument.Open(TestData.Read("pdf/bitmap-symbol.pdf"));
+        using var bitmap = PdfSkiaRenderer.Render(doc.GetPage(0), 1.0);
+        Assert.Equal((reference.Width, reference.Height), (bitmap.Width, bitmap.Height));
+        for (int y = 0; y < bitmap.Height; y++)
+            for (int x = 0; x < bitmap.Width; x++)
+                Assert.Equal(reference.Samples[y * reference.Width + x] != 0 ? SKColors.Black : SKColors.White, bitmap.GetPixel(x, y));
+    }
+
+    [Fact]
+    public void Skia_renderer_draws_jpeg_2000_images()
+    {
+        // The first image has 32x32 samples, a horizontal ramp of red and a vertical ramp of green, on a square of 100 units.
+        using var doc = PdfDocument.Open(TestData.Read("pdf/jpx_numcomps.pdf"));
+        using var bitmap = PdfSkiaRenderer.Render(doc.GetPage(0), 1.0);
+        const int left = 10, top = 10, size = 100, samples = 32;
+        Assert.Equal(SKColors.White, bitmap.GetPixel(left - 5, top - 5));
+        for (int y = 1; y < size; y += 7)
+        {
+            for (int x = 1; x < size; x += 7)
+            {
+                var color = bitmap.GetPixel(left + x, top + y);
+                Assert.InRange(color.Red, 255 * (x * samples / size) / (samples - 1) - 10, 255 * (x * samples / size) / (samples - 1) + 10);
+                Assert.InRange(color.Green, 255 * (y * samples / size) / (samples - 1) - 10, 255 * (y * samples / size) / (samples - 1) + 10);
+                Assert.Equal(0, color.Blue);
+            }
+        }
+    }
+
     [AvaloniaFact]
     public void Viewer_loads_navigates_zooms_and_searches()
     {

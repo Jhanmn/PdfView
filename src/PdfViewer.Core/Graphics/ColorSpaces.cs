@@ -383,6 +383,12 @@ public sealed class LabColorSpace : ColorSpace
         (_amin, _amax, _bmin, _bmax) = (range[0], range[1], range[2], range[3]);
     }
 
+    internal LabColorSpace(double[] whitePoint, double[] range)
+    {
+        (_xw, _yw, _zw) = (whitePoint[0], whitePoint[1], whitePoint[2]);
+        (_amin, _amax, _bmin, _bmax) = (range[0], range[1], range[2], range[3]);
+    }
+
     public override int ComponentCount => 3;
     public override string Name => "Lab";
 

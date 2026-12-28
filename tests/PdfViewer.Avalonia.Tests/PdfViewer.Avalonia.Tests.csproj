@@ -18,6 +18,9 @@
     <ProjectReference Include="..\..\src\PdfViewer.Avalonia\PdfViewer.Avalonia.csproj" />
     <ProjectReference Include="..\..\src\PdfViewer.Core\PdfViewer.Core.csproj" />
     <Compile Include="..\PdfViewer.Core.Tests\TestPdf.cs" Link="TestPdf.cs" />
+    <Compile Include="..\PdfViewer.Core.Tests\TestData.cs" Link="TestData.cs" />
+    <None Include="..\PdfViewer.Core.Tests\TestData\jbig2\bitmap.bmp" Link="TestData\jbig2\bitmap.bmp" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\PdfViewer.Core.Tests\TestData\pdf\*.pdf" Link="TestData\pdf\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

@@ -10,3 +10,7 @@
 *.bcmap binary
 *.pdf binary
 *.png binary
+*.jbig2 binary
+*.jp2 binary
+*.jpf binary
+*.bmp binary

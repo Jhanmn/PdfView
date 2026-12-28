@@ -72,6 +72,13 @@ public static class StreamDecoder
         _ => name,
     };
 
+    /// <summary>Decodes JBIG2 data to rows of 1-bit samples (0 = black) of the given size.</summary>
+    internal static byte[] DecodeJbig2(byte[] data, PdfDictionary? parms, int width, int height)
+    {
+        if (width <= 0 || height <= 0) throw new Jbig2Exception("Missing image size");
+        return Jbig2Decoder.Decode(data, (parms?.Get(PdfName.JBIG2Globals) as PdfStream)?.GetData(), width, height);
+    }
+
     internal static byte[] Apply(byte[] data, string name, PdfDictionary? parms, PdfDictionary streamDict)
     {
         switch (NormalizeName(name))
@@ -90,6 +97,11 @@ public static class StreamDecoder
                 return CcittFaxDecoder.Decode(data, parms, streamDict);
             case "DCTDecode":
                 return JpegDecoder.DecodeComponents(data, parms, streamDict, out _, out _, out _);
+            case "JPXDecode":
+                var image = Jpeg2000Decoder.Decode(data);
+                return image.GetSamples8(image.Colors.Length);
+            case "JBIG2Decode":
+                return DecodeJbig2(data, parms, streamDict.Get(PdfName.Width, PdfName.W).AsInt(), streamDict.Get(PdfName.Height, PdfName.H).AsInt());
             case "Crypt":
                 return data;
             default:

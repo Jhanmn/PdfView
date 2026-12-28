@@ -55,7 +55,7 @@ dotnet run --project tools/PdfRender -- path\to\file.pdf --pages 1-3 --scale 2 -
 
 | Project | Description |
 |---------|-------------|
-| `src/PdfViewer.Core` | PDF engine without any package dependency: lexer/parser, xref (streams, object streams, repair of broken files), filters (Flate, LZW, ASCII85/Hex, RunLength, CCITT, DCT/JPEG), RC4/AES-128/AES-256 decryption, fonts (TrueType, CFF, Type 1, Type 3, CID/CMaps, bundled standard 14 fonts), color spaces, functions, shadings, patterns, images, annotations, outline, links, text extraction and search. |
+| `src/PdfViewer.Core` | PDF engine without any package dependency: lexer/parser, xref (streams, object streams, repair of broken files), filters (Flate, LZW, ASCII85/Hex, RunLength, CCITT, DCT/JPEG, JPX/JPEG 2000, JBIG2), RC4/AES-128/AES-256 decryption, fonts (TrueType, CFF, Type 1, Type 3, CID/CMaps, bundled standard 14 fonts), color spaces, functions, shadings, patterns, images, annotations, outline, links, text extraction and search. |
 | `src/PdfViewer.Avalonia` | Avalonia controls `PdfView` (pages only) and `PdfViewer` (toolbar, thumbnails, outline, search) plus the Skia render device. |
 | `samples/PdfViewer.Demo` | Desktop demo application (open via toolbar, drag & drop or command line argument). |
 | `tools/PdfRender` | CLI that renders pages to PNG and extracts text (useful for regression checks). |
@@ -63,8 +63,8 @@ dotnet run --project tools/PdfRender -- path\to\file.pdf --pages 1-3 --scale 2 -
 
 ## Known limitations
 
-- JPEG 2000 (`JPXDecode`) and JBIG2 images are not decoded (pdf.js uses WebAssembly modules for these); a
-  light gray placeholder is drawn instead.
+- JPEG 2000 images with high-throughput block coding (HTJ2K, ISO 15444-15) and JBIG2 regions with extended
+  reference templates are not decoded; a light gray placeholder is drawn if nothing of the image can be decoded.
 - ICC profiles are approximated by their device equivalent (pdf.js uses a wasm color management module).
 - Non-embedded fonts are substituted with the bundled standard fonts or installed system fonts (CJK via
   Avalonia's font manager), so glyph shapes can differ from the original.

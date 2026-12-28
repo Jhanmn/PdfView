@@ -75,10 +75,107 @@ internal sealed partial class CcittFaxDecoder
         while (_refLine[refPos] <= _codingLine[_codingPos] && _refLine[refPos] < _columns) refPos += 2;
     }
 
+    /// <summary>
+    /// Decodes a T.6 (MMR) coded bitmap as embedded in JBIG2 streams (ITU-T T.88, 6.2.6) to one byte per pixel (1 = black).
+    /// Returns the number of bytes read, including an optional EOFB code.
+    /// </summary>
+    internal static int DecodeMmr(byte[] data, int start, int end, int width, int height, byte[] pixels)
+    {
+        var decoder = new CcittFaxDecoder(data[start..end], k: -1, endOfLine: false, byteAlign: false, width, height, endOfBlock: true, blackIs1: false);
+        for (int y = 0; y < height && !decoder._eof; y++)
+        {
+            decoder.DecodeRow2D();
+            for (int i = 0, x = 0; x < width; i++)
+            {
+                int runEnd = decoder._codingLine[i];
+                if ((i & 1) != 0) pixels.AsSpan(y * width + x, runEnd - x).Fill(1);
+                x = runEnd;
+            }
+        }
+        for (int i = 0; i < 2 && decoder.LookBits(12) == 1; i++) decoder.EatBits(12);
+        return decoder._sourcePos - (decoder._inputBits >> 3);
+    }
+
+    /// <summary>Decodes one two-dimensionally coded row into <see cref="_codingLine"/>, using the previous one as reference.</summary>
+    private void DecodeRow2D()
+    {
+        var refLine = _refLine;
+        var codingLine = _codingLine;
+        int columns = _columns;
+        int code1, code2, code3;
+        int i;
+        for (i = 0; codingLine[i] < columns; ++i) refLine[i] = codingLine[i];
+        refLine[i++] = columns;
+        refLine[i] = columns;
+        codingLine[0] = 0;
+        _codingPos = 0;
+        int refPos = 0, blackPixels = 0;
+        while (codingLine[_codingPos] < columns)
+        {
+            code1 = GetTwoDimCode();
+            switch (code1)
+            {
+                case TwoDimPass:
+                    AddPixels(refLine[refPos + 1], blackPixels);
+                    if (refLine[refPos + 1] < columns) refPos += 2;
+                    break;
+                case TwoDimHoriz:
+                    code1 = code2 = 0;
+                    if (blackPixels != 0)
+                    {
+                        do code1 += code3 = GetBlackCode(); while (code3 >= 64);
+                        do code2 += code3 = GetWhiteCode(); while (code3 >= 64);
+                    }
+                    else
+                    {
+                        do code1 += code3 = GetWhiteCode(); while (code3 >= 64);
+                        do code2 += code3 = GetBlackCode(); while (code3 >= 64);
+                    }
+                    AddPixels(codingLine[_codingPos] + code1, blackPixels);
+                    if (codingLine[_codingPos] < columns) AddPixels(codingLine[_codingPos] + code2, blackPixels ^ 1);
+                    AdvanceRef(ref refPos);
+                    break;
+                case TwoDimVertR3:
+                case TwoDimVertR2:
+                case TwoDimVertR1:
+                case TwoDimVert0:
+                    int delta = code1 switch { TwoDimVertR3 => 3, TwoDimVertR2 => 2, TwoDimVertR1 => 1, _ => 0 };
+                    AddPixels(refLine[refPos] + delta, blackPixels);
+                    blackPixels ^= 1;
+                    if (codingLine[_codingPos] < columns)
+                    {
+                        ++refPos;
+                        AdvanceRef(ref refPos);
+                    }
+                    break;
+                case TwoDimVertL3:
+                case TwoDimVertL2:
+                case TwoDimVertL1:
+                    int ldelta = code1 switch { TwoDimVertL3 => 3, TwoDimVertL2 => 2, _ => 1 };
+                    AddPixelsNeg(refLine[refPos] - ldelta, blackPixels);
+                    blackPixels ^= 1;
+                    if (codingLine[_codingPos] < columns)
+                    {
+                        if (refPos > 0) --refPos;
+                        else ++refPos;
+                        AdvanceRef(ref refPos);
+                    }
+                    break;
+                case CcittEof:
+                    AddPixels(columns, 0);
+                    _eof = true;
+                    break;
+                default:
+                    AddPixels(columns, 0);
+                    _err = true;
+                    break;
+            }
+        }
+    }
+
     private int ReadNextChar()
     {
         if (_eof) return -1;
-        var refLine = _refLine;
         var codingLine = _codingLine;
         int columns = _columns;
 
@@ -87,77 +184,10 @@ internal sealed partial class CcittFaxDecoder
             if (_rowsDone) _eof = true;
             if (_eof) return -1;
             _err = false;
-            int code1, code2, code3;
+            int code1, code3;
             if (_nextLine2D)
             {
-                int i;
-                for (i = 0; codingLine[i] < columns; ++i) refLine[i] = codingLine[i];
-                refLine[i++] = columns;
-                refLine[i] = columns;
-                codingLine[0] = 0;
-                _codingPos = 0;
-                int refPos = 0, blackPixels = 0;
-                while (codingLine[_codingPos] < columns)
-                {
-                    code1 = GetTwoDimCode();
-                    switch (code1)
-                    {
-                        case TwoDimPass:
-                            AddPixels(refLine[refPos + 1], blackPixels);
-                            if (refLine[refPos + 1] < columns) refPos += 2;
-                            break;
-                        case TwoDimHoriz:
-                            code1 = code2 = 0;
-                            if (blackPixels != 0)
-                            {
-                                do code1 += code3 = GetBlackCode(); while (code3 >= 64);
-                                do code2 += code3 = GetWhiteCode(); while (code3 >= 64);
-                            }
-                            else
-                            {
-                                do code1 += code3 = GetWhiteCode(); while (code3 >= 64);
-                                do code2 += code3 = GetBlackCode(); while (code3 >= 64);
-                            }
-                            AddPixels(codingLine[_codingPos] + code1, blackPixels);
-                            if (codingLine[_codingPos] < columns) AddPixels(codingLine[_codingPos] + code2, blackPixels ^ 1);
-                            AdvanceRef(ref refPos);
-                            break;
-                        case TwoDimVertR3:
-                        case TwoDimVertR2:
-                        case TwoDimVertR1:
-                        case TwoDimVert0:
-                            int delta = code1 switch { TwoDimVertR3 => 3, TwoDimVertR2 => 2, TwoDimVertR1 => 1, _ => 0 };
-                            AddPixels(refLine[refPos] + delta, blackPixels);
-                            blackPixels ^= 1;
-                            if (codingLine[_codingPos] < columns)
-                            {
-                                ++refPos;
-                                AdvanceRef(ref refPos);
-                            }
-                            break;
-                        case TwoDimVertL3:
-                        case TwoDimVertL2:
-                        case TwoDimVertL1:
-                            int ldelta = code1 switch { TwoDimVertL3 => 3, TwoDimVertL2 => 2, _ => 1 };
-                            AddPixelsNeg(refLine[refPos] - ldelta, blackPixels);
-                            blackPixels ^= 1;
-                            if (codingLine[_codingPos] < columns)
-                            {
-                                if (refPos > 0) --refPos;
-                                else ++refPos;
-                                AdvanceRef(ref refPos);
-                            }
-                            break;
-                        case CcittEof:
-                            AddPixels(columns, 0);
-                            _eof = true;
-                            break;
-                        default:
-                            AddPixels(columns, 0);
-                            _err = true;
-                            break;
-                    }
-                }
+                DecodeRow2D();
             }
             else
             {
