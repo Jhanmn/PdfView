@@ -45,8 +45,8 @@ byte[] png = PdfSkiaRenderer.RenderPng(doc.GetPage(0), scale: 2);   // PdfViewer
 ## Build & test
 
 ```powershell
-dotnet build PdfViewer.Avalonia.slnx
-dotnet test PdfViewer.Avalonia.slnx
+dotnet build PdfView.slnx
+dotnet test PdfView.slnx
 dotnet run --project samples/PdfViewer.Demo -- path\to\file.pdf
 dotnet run --project tools/PdfRender -- path\to\file.pdf --pages 1-3 --scale 2 --text
 ```

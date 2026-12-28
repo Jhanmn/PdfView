@@ -127,14 +127,16 @@ public class ImageDecoderTests
         Assert.Equal("0fb0cf5484739dc62d88b1574a439dca970e47129aa85e94dcf32e99d0b39d1c", PbmHash(image));
     }
 
-    [Fact]
-    public void Mmr_region_data_is_also_a_valid_ccitt_group_4_stream()
+    [Theory]
+    [InlineData("/EndOfBlock false")]
+    [InlineData("")] // The missing end-of-block code is not declared, the last row must be complete nevertheless.
+    public void Mmr_region_data_is_also_a_valid_ccitt_group_4_stream(string endOfBlock)
     {
         var file = TestData.Read("jbig2/bitmap-mmr.jbig2");
         var region = Jbig2Tests.FindSegments(file).Single(s => s.Type is 38 or 39);
         const int regionHeaderSize = 18; // region information and flags; there is no end-of-block code
         var image = Decode(TestData.Image("/Width 399 /Height 400 /ColorSpace /DeviceGray /BitsPerComponent 1 /Filter /CCITTFaxDecode " +
-            "/DecodeParms << /K -1 /Columns 399 /Rows 400 /EndOfBlock false >>", file[(region.DataStart + regionHeaderSize)..region.End]));
+            $"/DecodeParms << /K -1 /Columns 399 /Rows 400 {endOfBlock} >>", file[(region.DataStart + regionHeaderSize)..region.End]));
         for (int i = 0; i < s_bitmap.Samples.Length; i++) Assert.Equal(s_bitmap.Samples[i] != 0 ? 0 : 255, image.Pixels[i * 4]);
     }
 

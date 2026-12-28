@@ -242,7 +242,7 @@ internal sealed partial class CcittFaxDecoder
                 }
                 else if (code1 == CcittEof)
                 {
-                    _eof = true;
+                    _rowsDone = true; // the row just decoded still has to be output
                 }
             }
             if (!_eof && _encoding > 0 && !_rowsDone)
